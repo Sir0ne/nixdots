@@ -91,7 +91,7 @@
 
     settings = {
       devices = {
-	"gaming-laptop".id = "";
+	"gaming-laptop".id = "27W2KKA-HYTOCQP-KQJE6RS-R4QKETM-YV3NCYV-ZW6OXJU-OQAA3JE-PECP4AS";
         "goofy".id = "";
       };
 

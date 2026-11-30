@@ -53,7 +53,6 @@
     "vm.max_map_count" = 2147483642;
   };
 
-  networking.wireless.iwd.enable = true;
   services.xserver.videoDrivers = [
     "modesetting"
     "nvidia"
@@ -82,12 +81,22 @@
     };
   };
 
+  services.flatpak.enable = true;
+
   home-manager.users.goofy = {
-    config.modules = {
-      zen-browser.enable = true;
-      kitty.enable = true;
-      git.enable = true;
-      nvim.enable = true;
+    config = {
+      modules = {
+        zen-browser.enable = true;
+        kitty.enable = true;
+        git.enable = true;
+        nvim.enable = true;
+        syncthing.enable = true;
+      };
+      home.packages = with pkgs; [
+        protonplus
+        faugus-launcher
+        lutris
+      ];
     };
   };
 }

@@ -8,6 +8,7 @@
     ./fuzzel
     ./kitty
     ./git
+    ./syncthing
     ./waybar
     ./fish
     ./nvim

@@ -107,6 +107,7 @@
       protonplus
       btop
       lutris
+      faugus-launcher
     ];
   };
 }

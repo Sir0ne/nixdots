@@ -14,26 +14,18 @@ in
   config = mkIf cfg.enable {
     services.syncthing = {
       enable = true;
-      openDefaultPorts = true;
+      tray.enable = true;
+
+      overrideDevices = false;
+      overrideFolders = false;
+
       settings = {
-        gui.user = "goofy";
-        devices = {
-          "laptop" = {
-            id = "laptop1";
-          };
-          "goofy" = {
-            id = "goofy1";
-          };
-        };
-        folders = {
-          "ra-saves" = {
-            path = "/home/goofy/.config/retroarch/saves";
-            devices = [
-              "laptop1"
-              "goofy1"
-            ];
-          };
-        };
+	devices."hub".id = "LOVNM4Z-ICKEPXN-KGH5IY2-WDL4BYZ-FU4TLL7-GMAUYU6-S4DQJGX-63C2EQX";
+
+	folders."gothic1-saves" = {
+	  path = "${config.home.homeDirectory}/Faugus/gothic/drive_c/GOG Games/Gothic/Saves";
+          devices = [ "hub" ];
+	};
       };
     };
   };

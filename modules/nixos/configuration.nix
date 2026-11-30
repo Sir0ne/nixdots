@@ -75,7 +75,7 @@
   };
 
   sops = {
-    defaultSopsFile = ../../secrets/secrets.yaml;
+    defaultSopsFile = ../../modules/secrets/secrets.yaml;
     defaultSopsFormat = "yaml";
     age.keyFile = "/home/goofy/.config/sops/age/keys.txt";
     age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];

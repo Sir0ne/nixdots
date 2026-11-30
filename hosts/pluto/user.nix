@@ -1,12 +1,31 @@
-{ inputs, config, lib, ... }:
+{ inputs, config, lib, pkgs, ... }:
 {
  
   imports = [
    inputs.playit-nixos-module.nixosModules.default
+   inputs.stylix.nixosModules.stylix
     ../../services/hydrodactyl
     ../../services/elytra
   ];
-  
+ 
+# irealy need to fix ts
+  stylix = {
+    enable = true;
+    icons = {
+      package = pkgs.papirus-icon-theme;
+      light = "Papirus";
+      dark = "Papirus";
+    };
+    polarity = "dark";
+    base16Scheme = "${pkgs.base16-schemes}/share/themes/gruvbox-dark-soft.yaml";
+    image = ../../assets/backgrounds/Mountain.png;
+    cursor = {
+      name = "Bibata-Modern-Classic";
+      package = pkgs.bibata-cursors;
+      size = 24;
+    };
+  };
+ 
   networking.nameservers = [
     "1.1.1.1"
     "8.8.8.8"
@@ -18,10 +37,6 @@
     group = "cloudflared";
   }; 
   users.groups.cloudflared = {};
-
-  environment.systemPackages = [
-    inputs.compose2nix.packages.x86_64-linux.default
-  ];
 
   virtualisation.docker = {
     enable = true;
@@ -63,5 +78,36 @@
   };
 
   users.users.goofy.extraGroups = [ "docker" ];
+
+  services.syncthing = {
+    enable = true;
+    openDefaultPorts = true;
+    user = "syncthing";
+    dataDir = "/var/lib/syncthing";
+    configDir = "/var/lib/syncthing/.config/syncthing";
+
+    overrideDevices = false;
+    overrideFolders = false;
+
+    settings = {
+      devices = {
+	"gaming-laptop".id = "";
+        "goofy".id = "";
+      };
+
+      folders."gothic1-saves" = {
+	path = "/var/lib/syncthing/gothic1-saves";
+	devices = [ "gaming-laptop" "goofy" ];
+        versioning = {
+	  type = "staggered";
+	  params.maxAge = "2592000";
+	};
+      };
+    };
+
+    guiAddress = "0.0.0:8384";
+  };
+
+  networking.firewall.allowedTCPPorts = [ 8384 ];
 
 }

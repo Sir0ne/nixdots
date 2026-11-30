@@ -97,6 +97,7 @@
       qobine-tui.enable = true;
       obs.enable = true;
       amethyst.enable = true;
+      syncthing.enable = true;
     };
     config.home.packages = with pkgs; [
       prismlauncher

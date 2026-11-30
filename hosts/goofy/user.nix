@@ -106,6 +106,7 @@
       blender
       protonplus
       btop
+      lutris
     ];
   };
 }

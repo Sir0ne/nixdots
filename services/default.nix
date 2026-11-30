@@ -2,5 +2,6 @@
   imports = [
     ./suwayomi
     ./navidrome
+    ./syncthing
   ];
 }

@@ -49,8 +49,8 @@
     tunnels."6c4fc55b-bc76-48de-98d8-c27dfb21c7d3" = {
       credentialsFile = config.sops.secrets."cloudflared-creds".path;
       ingress = {
-        "panel.toadhog.com" = "http://localhost:80";
-        "n1.toadhog.com" = "http://localhost:8443";
+        "panel.toadhog.com" = "http://127.0.0.1:80";
+        "n1.toadhog.com" = "http://127.0.0.1:8443";
       };
       default = "http_status:404";
     };

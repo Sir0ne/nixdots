@@ -11,7 +11,14 @@
             mode = "2560x1440@180Hz";
             position = "0,0";
             scale = 1.0;
-            adaptiveSync = true;
+            adaptiveSync = false;
+          }
+          {
+            criteria = "ViewSonic Corporation VX2458 Series VFA201701981";
+            mode = "1920x1080@60Hz";
+            position = "-1920,0";
+            scale = 1.0;
+            adaptiveSync = false;
           }
         ];
       }

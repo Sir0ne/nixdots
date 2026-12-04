@@ -17,6 +17,7 @@
     winetricks
     steamtinkerlaunch
     beammp-launcher
+    vesktop
   ];
 
   imports = [
@@ -47,7 +48,6 @@
   # NixOS sys modules
   modules = {
     steam.enable = true;
-    syncthing.enable = true;
   };
 
   fonts = {
@@ -79,10 +79,15 @@
     ];
     consoleLogLevel = 3;
 
-    loader.timeout = lib.mkForce 4;
+    loader.timeout = lib.mkForce 2;
   };
 
   hardware.keyboard.qmk.enable = true;
+
+  hardware.amdgpu.initrd.enable = true;
+  hardware.enableRedistributableFirmware = true;
+  boot.kernelPackages = pkgs.linuxPackages_latest;
+  services.lact.enable = true;
 
   # Home manager packages and modules
   home-manager.users.goofy = {

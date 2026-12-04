@@ -146,6 +146,7 @@ in
     programs.waybar = {
       enable = true;
       systemd.enable = true;
+      systemd.targets = [ "river-session.target" ];
       settings.mainBar = {
         layer = "top";
         position = "top";
